@@ -1,41 +1,29 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { BrowserRouter, Routes, Route, Link, NavLink } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import Home from "./pages/Home.jsx";
 import DeckPage from "./pages/DeckPage.jsx";
 import MyDecks from "./pages/MyDecks.jsx";
+import Layout from "./components/Layout.jsx";
 import "./styles.css";
 
-function Nav() {
+function NotFound() {
   return (
-    <header className="nav-wrap">
-      <nav className="nav-pill">
-        <Link to="/" className="nav-logo">
-          <span className="logo-mark">OP</span> Deck Builder
-        </Link>
-        <NavLink to="/" end className="nav-link">Build</NavLink>
-        <NavLink to="/decks" className="nav-link">My Decks</NavLink>
-        <Link to="/#build" className="nav-cta">New deck</Link>
-      </nav>
-    </header>
+    <Layout menu={<Link to="/" className="btn">Go home</Link>}>
+      <p className="empty">Page not found.</p>
+    </Layout>
   );
 }
 
 function App() {
   return (
     <BrowserRouter>
-      <Nav />
-      <main className="page">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/deck/:id" element={<DeckPage />} />
-          <Route path="/decks" element={<MyDecks />} />
-          <Route path="*" element={<p className="center muted">Page not found. <Link to="/">Go home</Link></p>} />
-        </Routes>
-      </main>
-      <footer className="footer">
-        Card data and images © Eiichiro Oda / Shueisha, Toei Animation, Bandai.
-      </footer>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/deck/:id" element={<DeckPage />} />
+        <Route path="/decks" element={<MyDecks />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </BrowserRouter>
   );
 }

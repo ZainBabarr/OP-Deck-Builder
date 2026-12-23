@@ -1,33 +1,41 @@
 import { Link } from "react-router-dom";
 import { loadMyDecks } from "../myDecks.js";
+import Layout, { MenuBlock } from "../components/Layout.jsx";
 
 export default function MyDecks() {
   const decks = loadMyDecks();
 
+  const menu = (
+    <MenuBlock title="My decks">
+      <p className="muted small">Decks you made or opened on this device. Each one has a link you can share.</p>
+      <Link to="/" className="btn primary">New deck</Link>
+    </MenuBlock>
+  );
+
   return (
-    <section className="center-col">
-      
-      <h1 className="headline small">My Decks</h1>
-      <p className="muted center">Saved in this browser. Every deck also has its own share link.</p>
+    <Layout menu={menu}>
+      <div className="content-head">
+        <h1>My decks</h1>
+        <span className="muted small">{decks.length} saved</span>
+      </div>
 
       {decks.length === 0 ? (
-        <div className="glass empty-state">
-          <p>No decks yet.</p>
-          <Link to="/#build" className="btn primary">Build your first deck →</Link>
-        </div>
+        <p className="empty">No decks yet.</p>
       ) : (
-        <ul className="deck-history">
+        <ul className="deck-list">
           {decks.map((d) => (
             <li key={d.id}>
-              <Link to={`/deck/${d.id}`} className="glass history-row">
+              <Link to={`/deck/${d.id}`} className="deck-row">
                 <strong>{d.leaderName}</strong>
                 <span className="muted">“{d.prompt}”</span>
-                <span className="mono muted">/deck/{d.id} →</span>
+                <span className="muted small">
+                  {d.createdAt ? new Date(d.createdAt).toLocaleDateString(undefined, { month: "short", day: "numeric" }) : ""}
+                </span>
               </Link>
             </li>
           ))}
         </ul>
       )}
-    </section>
+    </Layout>
   );
 }
